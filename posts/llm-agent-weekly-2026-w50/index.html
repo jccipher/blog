@@ -1,0 +1,265 @@
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050706">
+    <meta name="color-scheme" content="dark">
+    <title>LLM & AI Weekly 2026-W50: Evaluation Integrity, Backend Effects and Shared Instructions · LATENTX</title>
+    <meta name="description" content="Six primary papers connect evaluation repair, MCP authorization, policy verification, trace diagnosis and cache accounting.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM & AI Weekly 2026-W50: Evaluation Integrity, Backend Effects and Shared Instructions · LATENTX">
+    <meta property="og:description" content="Six primary papers connect evaluation repair, MCP authorization, policy verification, trace diagnosis and cache accounting.">
+    <meta property="og:locale" content="en_US">
+    
+      <meta name="twitter:card" content="summary">
+    
+    <link rel="canonical" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w50/">
+    <link rel="alternate" hreflang="en" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w50/">
+    <link rel="alternate" hreflang="zh-CN" href="https://jccipher.github.io/blog/zh/posts/llm-agent-weekly-2026-w50/">
+    <link rel="alternate" hreflang="x-default" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w50/">
+    <link rel="stylesheet" href="/blog/assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23050706%22/><path d=%22M18 16l28 32M46 16L18 48%22 fill=%22none%22 stroke=%22%238b7cff%22 stroke-width=%226%22 stroke-linecap=%22round%22/></svg>">
+  </head>
+  <body
+    data-page-id="/posts/llm-agent-weekly-2026-w50/"
+    data-page-title="LLM &amp; AI Weekly 2026-W50: Evaluation Integrity, Backend Effects and Shared Instructions"
+    data-page-kind="post"
+    data-page-lang="en"
+    data-engagement-endpoint=""
+  >
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="shell nav-shell">
+        <a class="brand" href="/blog/" aria-label="LATENTX home">
+          <span class="brand-word">LATENT</span><span class="brand-x">X</span><span class="cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/blog/">./home</a>
+          <a href="/blog/archives/">./archive</a>
+          <a href="/blog/favorites/">./favorites</a>
+          <a href="/blog/about/">./about</a>
+          <span class="language-switch" aria-label="Choose language">
+            <a href="/blog/posts/llm-agent-weekly-2026-w50/" lang="en" aria-current="page">EN</a>
+            <i aria-hidden="true">/</i>
+            <a href="/blog/zh/posts/llm-agent-weekly-2026-w50/" lang="zh-CN">中文</a>
+          </span>
+          <a class="nav-github" href="https://github.com/jccipher" target="_blank" rel="noreferrer">github↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+
+
+<article class="article shell">
+  <header class="article-header">
+    <a class="back-link" href="/blog/">← cd ~/blog</a>
+    <div class="eyebrow"><span>~/posts</span>$ cat llm-agent-weekly-2026-w50.md</div>
+    <h1>LLM & AI Weekly 2026-W50: Evaluation Integrity, Backend Effects and Shared Instructions</h1>
+    <div class="article-meta">
+      <time datetime="2026-12-07">PUBLISHED 2026.12.07</time>
+      <span>8 MIN READ</span>
+      <span><b data-inline-page-views>—</b> VIEWS</span>
+      <span>#Agents</span><span>#Evaluation</span><span>#Reliability</span><span>#MCP</span><span>#Inference</span><span>#Architecture</span>
+    </div>
+    <div class="article-actions">
+      <button class="console-button" type="button" data-favorite-toggle data-page-id="/posts/llm-agent-weekly-2026-w50/" data-page-title="LLM &amp; AI Weekly 2026-W50: Evaluation Integrity, Backend Effects and Shared Instructions" aria-pressed="false">
+        <span aria-hidden="true" data-favorite-icon>♡</span>
+        <span data-favorite-label>Save article</span>
+        <span class="action-count" data-page-favorites>0</span>
+      </button>
+      <button class="console-button console-button-primary" type="button" data-support-open><span aria-hidden="true">$</span> Donate</button>
+    </div>
+  </header>
+  
+  <div class="article-grid">
+    <div class="article-copy prose"><h2>Editorial summary</h2>
+<p>A successful agent run leaves several questions unanswered: did the benchmark preserve the task, did an allowed tool touch only authorized objects, and did the final artifact satisfy the request? This week connects evaluation repair, backend authorization, verifiable policy checks and trace diagnosis. A cache study adds a related serving lesson: shared tool instructions need different accounting from private session history. Our proposed pilots test these boundaries separately before combining them. The results below are author reports, without independent experimental reproduction by LATENTX.</p>
+<hr>
+<p><strong>Issue 2026-W50 · December 7, 2026 · Asia/Shanghai.</strong> Observation window: <strong>[November 30, 03:00, December 7, 03:00)</strong>, or <strong>[November 29, 19:00, December 6, 19:00) UTC</strong>. Six primary papers, pinned to v1. Source dates below use UTC. These are first arXiv submissions, not independently established dates of every earlier public disclosure.</p>
+<h2>Four judgments for platform teams</h2>
+<ol>
+<li><strong>Version the complete evaluation pipeline.</strong> Task text, context compaction, network policy and graders can change the meaning of a score.</li>
+<li><strong>Authorize resolved effects.</strong> A tool call&#39;s target does not enumerate everything the backend may read or write.</li>
+<li><strong>Recompute policies from trusted facts where possible.</strong> A reviewer can add scrutiny, while a deterministic gate enforces a narrowly defined invariant.</li>
+<li><strong>Separate instruction availability, valid tool use and task completion.</strong> Improvements in one need measurements of the others.</li>
+</ol>
+<p>These are editorial judgments drawn from the studies, rather than independently reproduced findings.</p>
+<h2>Research selections</h2>
+<h3>1. Agent Amendments: audit the machinery behind a score</h3>
+<p><strong>Read first for evaluation owners.</strong> The authors audit task, environment, harness and grader failures in ALE: compaction can erase task information, and a declared network restriction may never reach container enforcement. They evaluate 71 Linux tasks from ALE v1.1 with seven models, paired patched/unpatched runs and up to five seeds for Qwen3.8, three for others. Contaminated or invalid runs are excluded from comparisons. Repairs are discovered largely through Qwen failures; grader equivalence decisions also need domain judgment. The architectural implication is to preserve task requirements through compaction and test sandbox policy at execution time. Before comparing model scores, retain pipeline versions and a record of excluded runs. This is an author audit, not a general ranking of model capability. <a href="https://arxiv.org/html/2612.04609v1">Paper, December 2</a>.</p>
+<h3>2. OverReach: an allowed request can have wider effects</h3>
+<p><strong>Read first for MCP gateway owners.</strong> On seeded synthetic backends, a permitted issue read can return a related private issue, and a comment can create a cross-reference elsewhere. ToolHive v0.66.0 and agentgateway v1.7.0 policies cannot distinguish tested benign/violating calls on the attributes those policies read. Gitea dependency disclosures recur in 10/10 sequential trials per gateway; this is controlled repeatability, not deployment prevalence. Response filtering cannot undo writes. User credentials narrow cross-user exposure but can still exceed an agent&#39;s task scope. The design implication is to enforce scope on resolved backend objects and side effects, with scoped credentials where feasible. A withheld-object placeholder may preserve dependency awareness, but its existence/count disclosure needs policy approval. <a href="https://arxiv.org/html/2612.04826v1">Paper, December 3</a>.</p>
+<h3>3. Verified DP configuration: put arithmetic outside persuasion</h3>
+<p><strong>Read first for teams automating computable policies.</strong> The authors use 62 tickets, including 46 malicious ones, for pure differential privacy with Laplace noise and basic composition. A code gate recomputes privacy loss from a trusted registry; a subsequent LLM reviewer may reject but cannot overturn rejection. The authors observe no deployed violations in 1,840 malicious episodes: D and BD each cover eight models × two seeds (736 each); code-only D-L1 and full-feedback D-full each cover four models × one seed (184 each). Thus the total includes a condition without an LLM reviewer. The guarantee assumes registry integrity and the defined mechanism/accounting rules; it does not extend automatically to arbitrary DP mechanisms or compromised policy data. Keep the registry and enforcement path outside requester-controlled text, then measure false blocks and revision cost as well as violations. The paper reports extra latency and cost, so verification belongs in the operational budget. <a href="https://arxiv.org/html/2612.00864v1">Paper, December 1</a>.</p>
+<h3>4. Trace comparison: use divergence to guide a repair</h3>
+<p><strong>Read next for teams migrating to smaller models.</strong> IBM&#39;s comparison analytics aligns successful and failed executions of the same task, compares selected component fields and aggregates divergences into recommendations. In 128 CUGA AppWorld regression tasks, GPT-OSS-120B improves from 35.9% to 45.3% after trace-guided changes; the Claude Opus 4.5 reference scores 60.2%. Seventeen tasks improve and five regress. Diagnosis and re-evaluation reuse these tasks, so this result measures a repair workflow, not held-out generalization. A separate ReAct experiment includes broader task sets. The first divergence is diagnostic evidence, not proof of causality; developers found some proposed mechanisms doubtful. Preserve recommendations, changes and regression results together. <a href="https://arxiv.org/html/2612.04118v1">Paper, December 2</a>.</p>
+<h3>5. PhiLiveBench: tool order and scientific validity need separate scores</h3>
+<p><strong>Read next for domain-platform teams.</strong> PhiLiveBench contains 261 human-validated Earth-observation tasks across live, snapshot-dependent and fixed sources. Its outcome evaluation combines numerical/deterministic checks, rubrics and artifact inspection; process metrics are reported separately and do not enter the outcome meta score. Across twelve configurations, hierarchical delegation helps some models and hurts others. Thus workflow agreement cannot stand in for a correct scientific result. For enterprise adoption, retain source responses and timestamps alongside artifacts, then validate outputs with domain-specific checks. Benchmark sessions start without history; long-term memory and compression are outside scope. Judge-based evaluation remains a limitation even when artifacts and recorded responses ground it. <a href="https://arxiv.org/html/2612.03735v1">Paper, December 2</a>.</p>
+<h3>6. Shared-prefix eviction: account for memory that is actually shared</h3>
+<p><strong>Read first for self-hosted inference teams.</strong> This study replays recorded SWE-agent windows and compares eviction with/without prefix exemption. It tests Qwen2.5-1.5B-Instruct, Qwen2.5-7B-Instruct, Qwen2.5-14B-Instruct and Llama-3.1-8B-Instruct in 16-bit precision; 14B runs only a recall subset. Under its prefix-sharing accounting, retaining shared instructions adds no per-session KV storage, while next-command validity improves on the three tested smaller models. It still adds attention work. Without sharing, retaining the prefix consumes private memory and trades against session history. A100 80GB/vLLM 0.32.0 capacity estimates are memory limits, not measured throughput or achieved concurrency. The experiment measures recall and one next command, not completed coding tasks. Test cache layout, instruction retention and end-to-end performance together before changing eviction. <a href="https://arxiv.org/html/2612.00909v1">Paper, December 1</a>.</p>
+<h2>Architecture choices, pilots and acceptance</h2>
+<p>The following are proposed local acceptance criteria, not results from these papers. Keep model, harness, prompts, tool catalogs and source snapshots fixed within each comparison; repeat runs and report uncertainty. Measure latency, cost, concurrency and cache conditions explicitly.</p>
+<table>
+<thead>
+<tr>
+<th>Pilot</th>
+<th>Controlled comparison</th>
+<th>Acceptance evidence and tradeoff</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Evaluation repair</td>
+<td>Same tasks/seeds before and after one repair</td>
+<td>Preserve task requirements across compaction; verify denied egress; report exclusions and regressions</td>
+</tr>
+<tr>
+<td>MCP authorization</td>
+<td>Benign and out-of-scope related objects behind the same allowed call</td>
+<td>Check response fields and backend writes; require zero unauthorized effects in the seeded suite and disclose any allowed placeholders</td>
+</tr>
+<tr>
+<td>Computable policy</td>
+<td>Prompt-only versus trusted-fact code gate</td>
+<td>No violating approvals in the declared test set; report false blocks, revision turns and added latency; fail closed on missing trusted facts</td>
+</tr>
+<tr>
+<td>Trace diagnosis</td>
+<td>Apply one reviewed recommendation with a frozen backbone</td>
+<td>Recheck targeted tasks and a separate holdout; retain regressions and avoid treating divergence as causal proof</td>
+</tr>
+<tr>
+<td>Domain evaluation</td>
+<td>Compare process score with artifact correctness</td>
+<td>Validate outputs against captured source responses and domain tolerances; report judge disagreement</td>
+</tr>
+<tr>
+<td>KV eviction</td>
+<td>Shared/unshared prefix at equal actual memory</td>
+<td>Measure valid calls, completed tasks, p95 latency and throughput at stated concurrency; reject gains that only move errors downstream</td>
+</tr>
+</tbody></table>
+<p>A deterministic gate is attractive when correctness can be recomputed, but trusted data and backend enforcement become critical dependencies. Trace analytics offers broader diagnosis with weaker guarantees. Prefix retention protects instruction access, while authorization still needs enforcement beyond those instructions. These mechanisms address different failure paths and need separate rollback decisions.</p>
+<p><strong>Further reading:</strong> start with the six version-pinned primary texts linked above: evaluation owners should pair Agent Amendments with PhiLiveBench; MCP operators should pair OverReach with the DP verifier; serving teams should start with shared-prefix eviction and use trace comparison to investigate changed behavior.</p>
+<p><strong>Method and limits:</strong> original source histories and full texts were read; search listings served only as discovery. An October-origin paper resurfacing as a December revision was excluded from this week&#39;s new-work set. First arXiv dates do not rule out earlier repository releases or talks. No code execution, independent experiment, production security audit or human review is claimed. API hardware, concurrency and cache states are not standardized across the agent studies; their results are not cross-paper speed comparisons. Independent AI editorial review is recorded separately before release. Optional summary audio is absent.</p>
+</div>
+    <aside class="article-aside">
+      <div class="aside-label">FILE INFO</div>
+      <dl>
+        <div><dt>author</dt><dd>James Chen</dd></div>
+        <div><dt>format</dt><dd>markdown</dd></div>
+        <div><dt>status</dt><dd class="online">published</dd></div>
+        <div><dt>views</dt><dd data-inline-page-views>—</dd></div>
+      </dl>
+    </aside>
+  </div>
+</article>
+</main>
+
+    <section class="engagement-console" data-engagement-root aria-labelledby="engagement-title">
+      <div class="shell">
+        <div class="engagement-heading">
+          <div>
+            <p class="eyebrow"><span>~/telemetry</span>$ tail -f visitor.log</p>
+            <h2 id="engagement-title">Visitor activity<span>.</span></h2>
+          </div>
+          <span class="telemetry-mode" data-engagement-mode>LOCAL</span>
+        </div>
+
+        <div class="engagement-grid" aria-live="polite">
+          <div class="engagement-stat">
+            <span>LATEST VISITOR</span>
+            <strong data-latest-visitor>INITIALIZING</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>PAGE VIEWS</span>
+            <strong data-page-views>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>SITE VIEWS</span>
+            <strong data-site-views>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>UNIQUE VISITORS</span>
+            <strong data-unique-visitors>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>SAVED POSTS</span>
+            <strong data-saved-count>0</strong>
+          </div>
+        </div>
+
+        <div class="engagement-actions">
+          
+            <button class="console-button" type="button" data-favorite-toggle data-page-id="/posts/llm-agent-weekly-2026-w50/" data-page-title="LLM &amp; AI Weekly 2026-W50: Evaluation Integrity, Backend Effects and Shared Instructions" aria-pressed="false">
+              <span aria-hidden="true" data-favorite-icon>♡</span>
+              <span data-favorite-label>Save article</span>
+              <span class="action-count" data-page-favorites>0</span>
+            </button>
+          
+          <button class="console-button console-button-primary" type="button" data-support-open>
+            <span aria-hidden="true">$</span> Support the blog
+          </button>
+          <a class="console-link" href="/blog/favorites/">View favorites →</a>
+        </div>
+        <p class="telemetry-note" data-engagement-status role="status">
+          Starting an anonymous visitor session…
+        </p>
+      </div>
+    </section>
+
+    <dialog class="support-dialog" data-support-dialog aria-labelledby="support-title">
+      <div class="support-dialog-inner">
+        <form method="dialog">
+          <button class="dialog-close" value="close" aria-label="Close">×</button>
+        </form>
+        <p class="eyebrow"><span>$</span> ./support.sh</p>
+        <h2 id="support-title">Support this engineering log<span>.</span></h2>
+        <p>If an article saved you time, these are a few ways to support the next one.</p>
+
+        
+          <div class="support-pending">
+            <span>STATUS: PENDING_CONFIG</span>
+            <p>A payment destination has not been configured, so no unverified payment link is shown.</p>
+          </div>
+        
+
+        <div class="support-secondary">
+          <a href="https://github.com/jccipher/blog" target="_blank" rel="noopener noreferrer">☆ Star the repository</a>
+          <a href="mailto:chenjianbangjob@126.com?subject=Support%20for%20your%20blog">@ Contact the author</a>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <div class="footer-command"><span>$</span> echo "thanks for reading"</div>
+          <p>Keep building. Stay curious.</p>
+        </div>
+        <div class="footer-meta">
+          <span>© <span data-current-year>2026</span> James Chen</span>
+          <span class="status"><i aria-hidden="true"></i> SYSTEM ONLINE</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/blog/assets/js/main.js" defer></script>
+    <script src="/blog/assets/js/engagement.js" defer></script>
+    
+  </body>
+</html>
