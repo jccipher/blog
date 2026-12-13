@@ -1,0 +1,276 @@
+
+
+
+
+
+
+
+
+
+
+  
+  
+  
+  
+  
+  
+  
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050706">
+    <meta name="color-scheme" content="dark">
+    <title>LLM与AI最新进展周刊 2026-W51：执行证据、协作与缓存成本 · LATENTX</title>
+    <meta name="description" content="六篇一手论文讨论 Agent 诊断、办公协作、搜索系统交付与缓存复用的运行成本。">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM与AI最新进展周刊 2026-W51：执行证据、协作与缓存成本 · LATENTX">
+    <meta property="og:description" content="六篇一手论文讨论 Agent 诊断、办公协作、搜索系统交付与缓存复用的运行成本。">
+    <meta property="og:locale" content="zh_CN">
+    
+      <meta name="twitter:card" content="summary">
+    
+    <link rel="canonical" href="https://jccipher.github.io/blog/zh/posts/llm-agent-weekly-2026-w51/">
+    <link rel="alternate" hreflang="en" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w51/">
+    <link rel="alternate" hreflang="zh-CN" href="https://jccipher.github.io/blog/zh/posts/llm-agent-weekly-2026-w51/">
+    <link rel="alternate" hreflang="x-default" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w51/">
+    <link rel="stylesheet" href="/blog/assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23050706%22/><path d=%22M18 16l28 32M46 16L18 48%22 fill=%22none%22 stroke=%22%238b7cff%22 stroke-width=%226%22 stroke-linecap=%22round%22/></svg>">
+  </head>
+  <body
+    data-page-id="/zh/posts/llm-agent-weekly-2026-w51/"
+    data-page-title="LLM与AI最新进展周刊 2026-W51：执行证据、协作与缓存成本"
+    data-page-kind="post"
+    data-page-lang="zh"
+    data-engagement-endpoint=""
+  >
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="shell nav-shell">
+        <a class="brand" href="/blog/zh/" aria-label="LATENTX 首页">
+          <span class="brand-word">LATENT</span><span class="brand-x">X</span><span class="cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a href="/blog/zh/">./home</a>
+          <a href="/blog/zh/archives/">./archive</a>
+          <a href="/blog/zh/favorites/">./favorites</a>
+          <a href="/blog/zh/about/">./about</a>
+          <span class="language-switch" aria-label="选择语言">
+            <a href="/blog/posts/llm-agent-weekly-2026-w51/" lang="en">EN</a>
+            <i aria-hidden="true">/</i>
+            <a href="/blog/zh/posts/llm-agent-weekly-2026-w51/" lang="zh-CN" aria-current="page">中文</a>
+          </span>
+          <a class="nav-github" href="https://github.com/jccipher" target="_blank" rel="noreferrer">github↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+
+  
+  
+
+
+<article class="article shell">
+  <header class="article-header">
+    <a class="back-link" href="/blog/zh/">← cd ~/blog</a>
+    <div class="eyebrow"><span>~/posts</span>$ cat llm-agent-weekly-2026-w51.md</div>
+    <h1>LLM与AI最新进展周刊 2026-W51：执行证据、协作与缓存成本</h1>
+    <div class="article-meta">
+      <time datetime="2026-12-14">发布于 2026.12.14</time>
+      <span>8 分钟阅读</span>
+      <span><b data-inline-page-views>—</b> 次浏览</span>
+      <span>#Agents</span><span>#Evaluation</span><span>#Reliability</span><span>#MCP</span><span>#Inference</span><span>#Architecture</span>
+    </div>
+    <div class="article-actions">
+      <button class="console-button" type="button" data-favorite-toggle data-page-id="/zh/posts/llm-agent-weekly-2026-w51/" data-page-title="LLM与AI最新进展周刊 2026-W51：执行证据、协作与缓存成本" aria-pressed="false">
+        <span aria-hidden="true" data-favorite-icon>♡</span>
+        <span data-favorite-label>收藏本文</span>
+        <span class="action-count" data-page-favorites>0</span>
+      </button>
+      <button class="console-button console-button-primary" type="button" data-support-open><span aria-hidden="true">$</span> 打赏</button>
+    </div>
+  </header>
+  
+  <div class="article-grid">
+    <div class="article-copy prose"><h2>编辑摘要</h2>
+<p>评估 Agent 的可靠性，需要同时看执行过程、协作方式和最终交付物。本周论文分别讨论这三个层面；推理服务研究则提醒我们，缓存命中率不足以解释延迟。我们的建议是先分别验证结果、轨迹诊断和服务性能，再测试它们之间的相互影响。改变了流量分配或节省了内存，并不意味着收益足以覆盖运行成本。下文结果均为作者报告，LATENTX 未独立复现实验。</p>
+<hr>
+<p><strong>2026-W51 期 · 2026 年 12 月 14 日 · Asia/Shanghai。</strong> 观察窗口为北京时间 <strong>[12 月 7 日 03:00，12 月 14 日 03:00)</strong>，对应 UTC <strong>[12 月 6 日 19:00，12 月 13 日 19:00)</strong>。六篇一手论文均固定为 v1。下文日期为 UTC 的首次 arXiv 提交日期，不能证明它们在所有渠道上的最早公开时间。</p>
+<h2>给平台团队的四条判断</h2>
+<ol>
+<li><strong>同时保留结果与轨迹。</strong> 完成任务可能掩盖重复或无效动作，诊断信号本身也需要验证。</li>
+<li><strong>让协作过程可检查。</strong> 是否追问缺失信息、是否有权作出承诺、是否通知相关人员，都应进入办公场景评测。</li>
+<li><strong>在约束下验收交付系统。</strong> 代码可执行、开发集得分高，仍不能回答泛化与运行要求是否满足。</li>
+<li><strong>核算缓存访问与协调成本。</strong> 驻留位置、读取开销和路由波动，可能与名义命中率同样重要。</li>
+</ol>
+<p>以上为编辑判断，不是独立复现结论。</p>
+<h2>主题精选</h2>
+<h3>1. 以失败为中心的评估：诊断答案形成的过程</h3>
+<p><strong>评测负责人优先读。</strong> 作者结合失败分类与工具使用熵、计划分布散度、推理与动作相关性。在 GAIA 上，五种框架统一使用 GPT-4o 执行，运行三次；WebVoyager 验证仅覆盖 MagenticOne 的抽样任务。GPT-4.1 先将日志结构化，随后确定性地计算指标。这一区分很关键：计算公式固定，并不能消除对模型标签的依赖。可用这些信号发现循环、辅助检查轨迹，同时保留结果验证。它们反映诊断关联，不能直接证明失败原因，也不应直接充当生产环境的自动停止规则。<a href="https://arxiv.org/html/2612.10794v1">论文，12 月 7 日</a>。</p>
+<h3>2. Cooperation Bench：工具用对了，同事仍可能不知情</h3>
+<p><strong>企业工作流负责人优先读。</strong> 75 个任务将 Agent 放入虚构的物业管理公司，与模拟同事协作，通过 MCP 访问十一种办公服务。评测检查最终状态，包括沟通和承诺。论文区分追问不足、过早承诺和沟通不完整；重复运行标准要求一个任务的所有条件在三次运行中全部满足，与单次成功不同。这提示我们在 API 正确性之外测试权限与信息流。其同事由 LLM 模拟，公司规范具有特定背景，服务速度也会影响两次动作之间收到哪些回复。因此，这是一项办公模拟评测，不能直接证明与真实员工协作的能力，也不是当前模型排名。<a href="https://arxiv.org/html/2612.15271v1">论文，12 月 9 日</a>。</p>
+<h3>3. Search-Engine Bench：验收 Agent 真正交出的系统</h3>
+<p><strong>搜索与 RAG 维护者优先读。</strong> 47 个容器化任务覆盖搜索流水线、模型训练和检索增强生成。Agent 使用公开验证数据开发，独立验证器再以私有留出查询，在运行时间和资源限制下检查交付物。作者发现的常见困难包括按任务定制设计、平衡质量与效率、利用反馈，以及泛化到验证集以外的查询。这提供了一种验收方式：保留隐藏查询集，在全新环境中运行最终交付物。各任务预算和硬件不同，汇总得分不能代表一种统一的生产负载。提交物能够执行，也不等于已经具备部署条件。<a href="https://arxiv.org/html/2612.16984v1">论文，12 月 10 日</a>。</p>
+<h3>4. TileKV：缓存命中仍会消耗 CPU 时间</h3>
+<p><strong>CPU 推理服务团队优先读。</strong> TileKV 面向带矩阵计算单元的 CPU，调整注意力读取、KV 表示和执行步的组成。实验使用支持 AMX 的 Intel Xeon Gold 5512U，默认模型为 Qwen3-8B，以 vLLM 0.32 等系统为基线，控制缓存容量并测试不同前缀复用负载。调度器除了新 token 数，还核算预计读取时间。收益随负载变化，短提示聊天的提升有限；文档负载中的最大提升，很大程度上来自缓存容量差异。采用时应在相同内存预算下，同时比较首 token 和后续输出 token 的 SLO。AMX 实现结果不能直接外推到任意 CPU 或 GPU 服务。<a href="https://arxiv.org/html/2612.12029v1">论文，12 月 7 日</a>。</p>
+<h3>5. PressureCache：路由改动需要波动基线</h3>
+<p><strong>分布式推理团队接着读。</strong> PressureCache 在缓存局部性和推理负载估计之外，引入外部资源压力。实验使用两张 A100 80GB 各运行一个副本，采用 vLLM 0.11.2 和 BF16 的 Qwen2.5-7B-Instruct、Qwen2.5-32B-Instruct、Mistral-7B-Instruct-v0.3，客户端并发分别为 96/32/96，包含 32 组前缀，并先预热缓存。基线将缓存局部性分别与在途请求数或尚未完成的未缓存 prefill 工作量结合。四组受控研究中，只有一项主要比较满足作者预设的延迟改善标准。因此，检测到争用、改变了路由，与证实延迟收益，是不同的结论。论文还通过重复执行等价策略，检查执行过程本身的波动。为路由器增加压力信号前，应先测量原策略的波动，再测试作用幅度有限的干预。原始 Qwen 在途请求研究存在未提交改动，无法精确重建当时源码状态。这是特定服务配置下对 CPU 争用的受控研究，既不能证明压力感知路由普遍有效，也不能证明它普遍无效。<a href="https://arxiv.org/html/2612.13943v1">论文，12 月 8 日</a>。</p>
+<h3>6. CoRE 与 APP：可访问的缓存容量也有协调成本</h3>
+<p><strong>分层缓存负责人优先读。</strong> CoRE 通过全局可见性协调 HBM 与主机内存中的驻留，APP 则选择主机缓存池的淘汰对象。服务实验使用四张 Ascend 910B NPU、Qwen3-30B-A3B-Instruct-2507、八个并发回放槽位，缓存从冷状态开始。配置主机缓存层时，CoRE 改善了长上下文轨迹，却拖慢了缓存复用接近上限的 SWE-agent 负载；叠加 APP 也未持续优于单用 CoRE。不配置主机缓存层时，CoRE 则改善了 SWE-agent 的延迟。另行开展的淘汰策略模拟测量的是连续前缀命中率，而非服务延迟。CATraces 提示由缓存计数记录重建，并非原始文本。采用局部去重步骤前，应先验证完整驻留协议：缺少全局可访问性时，删除副本可能损失复用机会。<a href="https://arxiv.org/html/2612.16206v1">论文，12 月 10 日</a>。</p>
+<h2>架构取舍、PoC 与验收</h2>
+<p>下列试点与验收标准是编辑建议。同组比较应固定模型、harness、任务版本和来源响应，并记录硬件、负载、并发以及缓存冷热状态。重复运行并报告不确定性。</p>
+<table>
+<thead>
+<tr>
+<th>试点</th>
+<th>受控比较</th>
+<th>验收证据与取舍</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>轨迹诊断</td>
+<td>相同任务与固定执行模型</td>
+<td>抽样对照专家标注，保留结果准确率和诊断分歧</td>
+</tr>
+<tr>
+<td>办公协作</td>
+<td>缺失事实、延迟回复和权限边界</td>
+<td>检查最终记录与消息；预置测试集中不得出现越权承诺，并记录漏发通知</td>
+</tr>
+<tr>
+<td>搜索交付</td>
+<td>公开开发集与隐藏查询</td>
+<td>使用全新验证器，同时满足声明的质量、延迟和内存限制</td>
+</tr>
+<tr>
+<td>CPU 缓存</td>
+<td>相同缓存内存预算与固定前缀分布</td>
+<td>报告 TTFT、TPOT 的 SLO 达标率、负载与准确率，保留短聊天退化结果</td>
+</tr>
+<tr>
+<td>路由压力</td>
+<td>先重复等价策略，再增加一个信号</td>
+<td>延迟变化须超过已测执行波动，且缓存或吞吐损失不超出可接受范围</td>
+</tr>
+<tr>
+<td>分层驻留</td>
+<td>分别测试原连接器、协调驻留与淘汰策略</td>
+<td>分开报告连续前缀复用和服务延迟；加入饱和负载与传输失败恢复</td>
+</tr>
+</tbody></table>
+<p>结果验证发现交付物缺陷，轨迹检查辅助解释原因，协作检查则暴露信息交接遗漏。增加可观测性需要日志存储与审阅成本。服务侧的 CPU 读取优化、资源感知分发和全局驻留分别作用于不同边界。应先逐项引入，再测试组合，并为各项保留回退路径。</p>
+<p><strong>继续阅读：</strong> 上述六篇固定版本原文即为本期阅读清单。评测团队先读失败诊断与 Cooperation Bench；搜索团队先读 Search-Engine Bench；推理服务团队从最贴近自身硬件和路由边界的论文入手。</p>
+<p><strong>方法与限制：</strong> 已打开并核读一手全文及 arXiv 历史，搜索结果仅用于发现线索。12 月第一周的较早工作未计入本周新成果。标题检索不能建立完整的早期代码、演讲或公告历史。固定版本论文可能与持续更新的项目榜单不同，本期不提供当前模型排名。不声称独立实验、生产审计或人工审阅。独立 AI 编辑审查另行记录原文覆盖范围并绑定最终稿哈希。本期可选的新摘要语音缺失。</p>
+</div>
+    <aside class="article-aside">
+      <div class="aside-label">文件信息</div>
+      <dl>
+        <div><dt>作者</dt><dd>James Chen</dd></div>
+        <div><dt>格式</dt><dd>markdown</dd></div>
+        <div><dt>状态</dt><dd class="online">已发布</dd></div>
+        <div><dt>浏览</dt><dd data-inline-page-views>—</dd></div>
+      </dl>
+    </aside>
+  </div>
+</article>
+</main>
+
+    <section class="engagement-console" data-engagement-root aria-labelledby="engagement-title">
+      <div class="shell">
+        <div class="engagement-heading">
+          <div>
+            <p class="eyebrow"><span>~/telemetry</span>$ tail -f visitor.log</p>
+            <h2 id="engagement-title">访客动态<span>.</span></h2>
+          </div>
+          <span class="telemetry-mode" data-engagement-mode>LOCAL</span>
+        </div>
+
+        <div class="engagement-grid" aria-live="polite">
+          <div class="engagement-stat">
+            <span>最新访客</span>
+            <strong data-latest-visitor>INITIALIZING</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>本页浏览</span>
+            <strong data-page-views>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>全站浏览</span>
+            <strong data-site-views>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>独立访客</span>
+            <strong data-unique-visitors>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>已收藏文章</span>
+            <strong data-saved-count>0</strong>
+          </div>
+        </div>
+
+        <div class="engagement-actions">
+          
+            <button class="console-button" type="button" data-favorite-toggle data-page-id="/zh/posts/llm-agent-weekly-2026-w51/" data-page-title="LLM与AI最新进展周刊 2026-W51：执行证据、协作与缓存成本" aria-pressed="false">
+              <span aria-hidden="true" data-favorite-icon>♡</span>
+              <span data-favorite-label>收藏本文</span>
+              <span class="action-count" data-page-favorites>0</span>
+            </button>
+          
+          <button class="console-button console-button-primary" type="button" data-support-open>
+            <span aria-hidden="true">$</span> 支持创作
+          </button>
+          <a class="console-link" href="/blog/zh/favorites/">查看收藏 →</a>
+        </div>
+        <p class="telemetry-note" data-engagement-status role="status">
+          正在建立匿名访客会话……
+        </p>
+      </div>
+    </section>
+
+    <dialog class="support-dialog" data-support-dialog aria-labelledby="support-title">
+      <div class="support-dialog-inner">
+        <form method="dialog">
+          <button class="dialog-close" value="close" aria-label="关闭">×</button>
+        </form>
+        <p class="eyebrow"><span>$</span> ./support.sh</p>
+        <h2 id="support-title">支持这份工程日志<span>.</span></h2>
+        <p>如果这里的文章帮你解决了问题，可以用下面的方式支持持续创作。</p>
+
+        
+          <div class="support-pending">
+            <span>STATUS: PENDING_CONFIG</span>
+            <p>收款渠道尚未配置，当前不会跳转到任何未经确认的支付页面。</p>
+          </div>
+        
+
+        <div class="support-secondary">
+          <a href="https://github.com/jccipher/blog" target="_blank" rel="noopener noreferrer">☆ 为仓库加星</a>
+          <a href="mailto:chenjianbangjob@126.com?subject=Support%20for%20your%20blog">@ 联系作者</a>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <div class="footer-command"><span>$</span> echo "感谢阅读"</div>
+          <p>持续构建，保持好奇。</p>
+        </div>
+        <div class="footer-meta">
+          <span>© <span data-current-year>2026</span> James Chen</span>
+          <span class="status"><i aria-hidden="true"></i> SYSTEM ONLINE</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/blog/assets/js/main.js" defer></script>
+    <script src="/blog/assets/js/engagement.js" defer></script>
+    
+  </body>
+</html>

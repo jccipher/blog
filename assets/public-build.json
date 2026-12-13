@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "build_id": "20261207T033708+0800-382de702",
-  "built_at": "2026-12-07T03:37:08+08:00",
+  "build_id": "20261214T030946+0800-16832603",
+  "built_at": "2026-12-14T03:09:46+08:00",
   "files": [
     {
       "path": ".github/workflows/pages.yml",
@@ -25,8 +25,8 @@
     },
     {
       "path": "archives/index.html",
-      "bytes": 25360,
-      "sha256": "3f44319945c887a9139428088b289873b1d4eeac2fcae5fbe27b0655ce97a624"
+      "bytes": 25597,
+      "sha256": "29dd3bcd48693cb9f6b3c4f056da2527af84e840d95bf893d8a5700fcd23f406"
     },
     {
       "path": "assets/audio-manifest.json",
@@ -485,13 +485,13 @@
     },
     {
       "path": "favorites/index.html",
-      "bytes": 73662,
-      "sha256": "f91200c91ce3b9ecd691dfe68014b3fd906eaf7844ccf5384ff22c6855352012"
+      "bytes": 74521,
+      "sha256": "ea0380ba1ad9d287f65ae46e41b93b801771977648471fc55204e1185ffbf5ab"
     },
     {
       "path": "index.html",
-      "bytes": 15244,
-      "sha256": "af1caccd080e32dc410ac17764cae889a98084236b72c1d308a1c0707387331f"
+      "bytes": 15248,
+      "sha256": "a95cca5809eeea5fc130e6d2ccee71889d81260e1dde1b57c5f3d0426269fa1d"
     },
     {
       "path": "posts/ai-blog-anthropic-agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic/index.html",
@@ -819,6 +819,11 @@
       "sha256": "5a271813195c4d112fa4b1361e37c5ae73ff0d96b91e4c490f6b78d9db101e24"
     },
     {
+      "path": "posts/llm-agent-weekly-2026-w51/index.html",
+      "bytes": 19508,
+      "sha256": "7d30fe8b47e6f6df086f5672a0b70721779f2c6109ab89abb00fed856d2bcc1d"
+    },
+    {
       "path": "posts/llm-evaluation-assistant-prefill/index.html",
       "bytes": 27956,
       "sha256": "eac4ebfe6e20d679c437579d3decbd60d41d1f57ffd42893dd22e65a74bba9d3"
@@ -880,18 +885,18 @@
     },
     {
       "path": "zh/archives/index.html",
-      "bytes": 25659,
-      "sha256": "a641e27458e2e1adeaff1f87265257bbd782c22b1426d05e64fe5e7d2f6dedb2"
+      "bytes": 25900,
+      "sha256": "4be6ca06deef335527881863ad4ef51abddf88d7f7006b1aaf0d04d7db7e2c1b"
     },
     {
       "path": "zh/favorites/index.html",
-      "bytes": 82457,
-      "sha256": "d7f1209babd04d6431584b253f3fa59896050edaf726b00139a15aaa6ddbc9d7"
+      "bytes": 83571,
+      "sha256": "1a2e0385f19faccec0638cfaba604e4984a8ba27ca1552d44937382231cede47"
     },
     {
       "path": "zh/index.html",
       "bytes": 16280,
-      "sha256": "966f42997b0ca9f1d300317fa977b9a9b58d1738e1560c2fbc05b03d2addea69"
+      "sha256": "3a22b953ba4bb020d442e005c24b9d28c3304e23195e42dfaa8130b180c3c880"
     },
     {
       "path": "zh/posts/ai-blog-anthropic-agentic-coding-is-straining-ci-heres-how-we-scaled-test-impact-analysis-at-anthropic/index.html",
@@ -1217,6 +1222,11 @@
       "path": "zh/posts/llm-agent-weekly-2026-w50/index.html",
       "bytes": 19118,
       "sha256": "b35d26cc93b2c6a912cd71cde434fed9168bba675af11745516771428e7927db"
+    },
+    {
+      "path": "zh/posts/llm-agent-weekly-2026-w51/index.html",
+      "bytes": 18465,
+      "sha256": "058cb31c1d4deb11ac364210040b4940497bfbccba612faac975530cc097d037"
     },
     {
       "path": "zh/posts/llm-evaluation-assistant-prefill/index.html",

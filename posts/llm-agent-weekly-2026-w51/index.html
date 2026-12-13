@@ -1,0 +1,265 @@
+
+
+
+
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#050706">
+    <meta name="color-scheme" content="dark">
+    <title>LLM & AI Weekly 2026-W51: Execution Evidence, Cooperation and Cache Costs · LATENTX</title>
+    <meta name="description" content="Six primary papers examine agent diagnostics, workplace cooperation, search delivery and the operational cost of cache reuse.">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="LLM & AI Weekly 2026-W51: Execution Evidence, Cooperation and Cache Costs · LATENTX">
+    <meta property="og:description" content="Six primary papers examine agent diagnostics, workplace cooperation, search delivery and the operational cost of cache reuse.">
+    <meta property="og:locale" content="en_US">
+    
+      <meta name="twitter:card" content="summary">
+    
+    <link rel="canonical" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w51/">
+    <link rel="alternate" hreflang="en" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w51/">
+    <link rel="alternate" hreflang="zh-CN" href="https://jccipher.github.io/blog/zh/posts/llm-agent-weekly-2026-w51/">
+    <link rel="alternate" hreflang="x-default" href="https://jccipher.github.io/blog/posts/llm-agent-weekly-2026-w51/">
+    <link rel="stylesheet" href="/blog/assets/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2212%22 fill=%22%23050706%22/><path d=%22M18 16l28 32M46 16L18 48%22 fill=%22none%22 stroke=%22%238b7cff%22 stroke-width=%226%22 stroke-linecap=%22round%22/></svg>">
+  </head>
+  <body
+    data-page-id="/posts/llm-agent-weekly-2026-w51/"
+    data-page-title="LLM &amp; AI Weekly 2026-W51: Execution Evidence, Cooperation and Cache Costs"
+    data-page-kind="post"
+    data-page-lang="en"
+    data-engagement-endpoint=""
+  >
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="noise" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="shell nav-shell">
+        <a class="brand" href="/blog/" aria-label="LATENTX home">
+          <span class="brand-word">LATENT</span><span class="brand-x">X</span><span class="cursor" aria-hidden="true"></span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="/blog/">./home</a>
+          <a href="/blog/archives/">./archive</a>
+          <a href="/blog/favorites/">./favorites</a>
+          <a href="/blog/about/">./about</a>
+          <span class="language-switch" aria-label="Choose language">
+            <a href="/blog/posts/llm-agent-weekly-2026-w51/" lang="en" aria-current="page">EN</a>
+            <i aria-hidden="true">/</i>
+            <a href="/blog/zh/posts/llm-agent-weekly-2026-w51/" lang="zh-CN">中文</a>
+          </span>
+          <a class="nav-github" href="https://github.com/jccipher" target="_blank" rel="noreferrer">github↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+
+
+<article class="article shell">
+  <header class="article-header">
+    <a class="back-link" href="/blog/">← cd ~/blog</a>
+    <div class="eyebrow"><span>~/posts</span>$ cat llm-agent-weekly-2026-w51.md</div>
+    <h1>LLM & AI Weekly 2026-W51: Execution Evidence, Cooperation and Cache Costs</h1>
+    <div class="article-meta">
+      <time datetime="2026-12-14">PUBLISHED 2026.12.14</time>
+      <span>8 MIN READ</span>
+      <span><b data-inline-page-views>—</b> VIEWS</span>
+      <span>#Agents</span><span>#Evaluation</span><span>#Reliability</span><span>#MCP</span><span>#Inference</span><span>#Architecture</span>
+    </div>
+    <div class="article-actions">
+      <button class="console-button" type="button" data-favorite-toggle data-page-id="/posts/llm-agent-weekly-2026-w51/" data-page-title="LLM &amp; AI Weekly 2026-W51: Execution Evidence, Cooperation and Cache Costs" aria-pressed="false">
+        <span aria-hidden="true" data-favorite-icon>♡</span>
+        <span data-favorite-label>Save article</span>
+        <span class="action-count" data-page-favorites>0</span>
+      </button>
+      <button class="console-button console-button-primary" type="button" data-support-open><span aria-hidden="true">$</span> Donate</button>
+    </div>
+  </header>
+  
+  <div class="article-grid">
+    <div class="article-copy prose"><h2>Editorial summary</h2>
+<p>Agent reliability needs evidence about execution, cooperation and the artifact left behind. This week&#39;s papers examine all three, while serving studies show why cache hits alone cannot explain latency. Our practical recommendation is to keep outcome checks, trajectory diagnostics and serving measurements separate, then test how they interact. A change that redirects traffic or saves memory still needs to earn its operational cost. The findings below are author reports; LATENTX has not reproduced the experiments.</p>
+<hr>
+<p><strong>Issue 2026-W51 · December 14, 2026 · Asia/Shanghai.</strong> Observation window: <strong>[December 7, 03:00, December 14, 03:00)</strong>, equivalent to <strong>[December 6, 19:00, December 13, 19:00) UTC</strong>. Six primary papers pinned to v1. Dates below are first arXiv submissions in UTC; they do not establish the earliest disclosure on every other channel.</p>
+<h2>Four judgments for platform teams</h2>
+<ol>
+<li><strong>Retain outcomes and trajectories.</strong> A completed task can conceal repeated or ineffective actions; diagnostics also need validation.</li>
+<li><strong>Make cooperation observable.</strong> Requests for missing information, authority to commit and notification of affected people belong in workplace evaluation.</li>
+<li><strong>Grade the delivered system under constraints.</strong> Executable code and a good development score leave generalization and runtime requirements unresolved.</li>
+<li><strong>Budget cache access and coordination.</strong> Residency, read cost and routing variability can matter as much as nominal hit rate.</li>
+</ol>
+<p>These are editorial judgments, not independently reproduced results.</p>
+<h2>Research selections</h2>
+<h3>1. Failure-centric evaluation: diagnose the path to an answer</h3>
+<p><strong>Read first for evaluation owners.</strong> The authors combine a failure taxonomy with tool-use entropy, plan-distribution divergence and reasoning–action correlation. Their GAIA comparison holds the execution model at GPT-4o across five frameworks and uses three runs; WebVoyager validation covers only MagenticOne on sampled tasks. GPT-4.1 structures the logs before deterministic metric computation. The distinction matters: deterministic arithmetic does not remove dependence on model-produced labels. Use these signals to find loops and guide trace inspection, alongside outcome checks. They are diagnostic associations, not proof of a failure&#39;s cause or an automatic production stopping rule. <a href="https://arxiv.org/html/2612.10794v1">Paper, December 7</a>.</p>
+<h3>2. Cooperation Bench: correct tools can leave colleagues uninformed</h3>
+<p><strong>Read first for enterprise workflow owners.</strong> Seventy-five tasks place an agent in a fictional property-management company with simulated colleagues and eleven office services exposed through MCP. Evaluation examines the final state, including communication and commitments. The paper separates insufficient inquiry, premature commitment and incomplete communication. Its repeated-run criterion requires every task criterion to hold in all three runs; this differs from single-run success. The design suggests testing authority and information flow alongside API correctness. Colleagues are LLMs, company norms are specific, and serving speed changes which replies arrive between actions. Treat this as a workplace simulation, not demonstrated competence with real employees or a current model ranking. <a href="https://arxiv.org/html/2612.15271v1">Paper, December 9</a>.</p>
+<h3>3. Search-Engine Bench: validate what the agent ships</h3>
+<p><strong>Read first for search and RAG maintainers.</strong> Forty-seven containerized tasks cover search pipelines, model training and retrieval-augmented generation. Agents develop against public validation data; a separate verifier evaluates private held-out queries under runtime and resource constraints. The authors identify recurring difficulty in tailoring designs, balancing quality with efficiency, using feedback and generalizing beyond validation queries. This is useful as an acceptance pattern: retain a hidden query set and run the final deliverable in a fresh environment. Task budgets and hardware differ, so aggregate scores do not describe one uniform production workload. The benchmark does not establish that an executable submission is deployable. <a href="https://arxiv.org/html/2612.16984v1">Paper, December 10</a>.</p>
+<h3>4. TileKV: a cache hit still consumes CPU time</h3>
+<p><strong>Read first for CPU inference operators.</strong> TileKV changes attention reads, KV representation and step formation for CPUs with matrix engines. The evaluation uses Intel Xeon Gold 5512U with AMX, Qwen3-8B by default and vLLM 0.32 as a baseline, with controlled cache capacity and prefix-reuse workloads. Its scheduler budgets estimated read time as well as new tokens. The reported benefits vary by workload, with limited gain on short chat prompts; cache capacity explains much of the largest document-workload improvement. For adoption, compare equal memory budgets and both first-token and per-output-token SLOs. AMX-specific implementation results should not be generalized to arbitrary CPUs or GPU serving. <a href="https://arxiv.org/html/2612.12029v1">Paper, December 7</a>.</p>
+<h3>5. PressureCache: routing changes need a noise baseline</h3>
+<p><strong>Read next for distributed-serving teams.</strong> PressureCache adds external resource pressure to cache locality and inference-load estimates. The setup uses two A100 80GB replicas, vLLM 0.11.2 and BF16 Qwen2.5-7B-Instruct, Qwen2.5-32B-Instruct and Mistral-7B-Instruct-v0.3, with client concurrency 96/32/96 respectively, 32 prefix groups and a warm-cache prelude. Baselines combine cache locality with in-flight requests or outstanding uncached prefill work. Across four controlled studies, only one primary comparison meets the authors&#39; predefined latency-improvement criteria. Detecting contention and changing routing are therefore separate from establishing a latency benefit. The work also compares independent executions of equivalent policies to expose execution variability. Before adding pressure signals to a router, measure that variability with the unchanged policy, then test a bounded intervention. Uncommitted changes prevent exact source-state reconstruction of the original Qwen in-flight studies. This is a controlled study of CPU contention and particular serving configurations, not evidence that pressure-aware routing universally helps or fails. <a href="https://arxiv.org/html/2612.13943v1">Paper, December 8</a>.</p>
+<h3>6. CoRE and APP: reachable cache capacity has a coordination cost</h3>
+<p><strong>Read first for hierarchical-cache owners.</strong> CoRE coordinates HBM and host residency with global visibility; APP selects host-pool eviction victims. Serving experiments use four Ascend 910B NPUs, Qwen3-30B-A3B-Instruct-2507, eight concurrent replay slots and initially cold caches. With a host tier, CoRE helps long-context traces but slows SWE-agent near its cache-reuse ceiling; combining it with APP does not consistently improve on CoRE alone. Without a host tier, CoRE improves SWE-agent latency. The separate eviction simulation measures contiguous-prefix hits, not serving latency. CATraces prompts are reconstructed from cache-count records rather than original text. Test the joint residency protocol before adopting individual deduplication steps: removing copies without global reachability can lose reuse. <a href="https://arxiv.org/html/2612.16206v1">Paper, December 10</a>.</p>
+<h2>Architecture choices, pilots and acceptance</h2>
+<p>The following pilots and acceptance criteria are editorial proposals. Freeze model, harness, task versions and source responses within each comparison; record hardware, load, concurrency and cold/warm cache state. Repeat runs and report uncertainty.</p>
+<table>
+<thead>
+<tr>
+<th>Pilot</th>
+<th>Controlled comparison</th>
+<th>Acceptance evidence and tradeoff</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Trace diagnosis</td>
+<td>Same tasks with unchanged execution model</td>
+<td>Compare labels with sampled expert annotations; retain outcome accuracy and diagnostic disagreements</td>
+</tr>
+<tr>
+<td>Workplace cooperation</td>
+<td>Missing facts, delayed replies and authority boundaries</td>
+<td>Check final records and messages; require no unauthorized commitments in the seeded suite and record missed notifications</td>
+</tr>
+<tr>
+<td>Search delivery</td>
+<td>Public development set versus hidden queries</td>
+<td>Run a fresh verifier; meet declared quality, latency and memory limits together</td>
+</tr>
+<tr>
+<td>CPU cache</td>
+<td>Equal cache budgets and fixed prefix distributions</td>
+<td>Report TTFT and TPOT SLO attainment, load and accuracy; retain short-chat regressions</td>
+</tr>
+<tr>
+<td>Routing pressure</td>
+<td>Equivalent-policy repeats, then one added signal</td>
+<td>Require a latency change beyond measured execution variability without unacceptable cache or throughput loss</td>
+</tr>
+<tr>
+<td>Hierarchical residency</td>
+<td>Stock connector, coordinated residency and eviction separately</td>
+<td>Report contiguous-prefix reuse and serving latency separately; include saturated workloads and recovery after transfer failure</td>
+</tr>
+</tbody></table>
+<p>Outcome validation catches incomplete artifacts, while trace inspection helps explain them and cooperation checks expose missing handoffs. More observability costs storage and review time. On the serving side, CPU read optimization, resource-aware dispatch and global residency operate at different boundaries. Introduce them separately before measuring combinations; preserve a rollback path for each.</p>
+<p><strong>Further reading:</strong> the six pinned texts above form the reading list. Evaluation teams should start with failure diagnostics and Cooperation Bench; search teams with Search-Engine Bench; serving teams with the paper closest to their hardware and routing boundary.</p>
+<p><strong>Method and limits:</strong> primary full texts and arXiv histories were opened and read; search results were discovery leads. Older December-first-week work was excluded from the new-work set. Title searches did not establish a complete history of earlier code, talks or announcements. The pinned papers and mutable project leaderboards can differ; this issue does not rank current models. No independent experiment, production audit or human review is claimed. The independent AI editorial review record separately states its source coverage and binds final manuscript hashes. Optional new summary audio is absent.</p>
+</div>
+    <aside class="article-aside">
+      <div class="aside-label">FILE INFO</div>
+      <dl>
+        <div><dt>author</dt><dd>James Chen</dd></div>
+        <div><dt>format</dt><dd>markdown</dd></div>
+        <div><dt>status</dt><dd class="online">published</dd></div>
+        <div><dt>views</dt><dd data-inline-page-views>—</dd></div>
+      </dl>
+    </aside>
+  </div>
+</article>
+</main>
+
+    <section class="engagement-console" data-engagement-root aria-labelledby="engagement-title">
+      <div class="shell">
+        <div class="engagement-heading">
+          <div>
+            <p class="eyebrow"><span>~/telemetry</span>$ tail -f visitor.log</p>
+            <h2 id="engagement-title">Visitor activity<span>.</span></h2>
+          </div>
+          <span class="telemetry-mode" data-engagement-mode>LOCAL</span>
+        </div>
+
+        <div class="engagement-grid" aria-live="polite">
+          <div class="engagement-stat">
+            <span>LATEST VISITOR</span>
+            <strong data-latest-visitor>INITIALIZING</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>PAGE VIEWS</span>
+            <strong data-page-views>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>SITE VIEWS</span>
+            <strong data-site-views>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>UNIQUE VISITORS</span>
+            <strong data-unique-visitors>—</strong>
+          </div>
+          <div class="engagement-stat">
+            <span>SAVED POSTS</span>
+            <strong data-saved-count>0</strong>
+          </div>
+        </div>
+
+        <div class="engagement-actions">
+          
+            <button class="console-button" type="button" data-favorite-toggle data-page-id="/posts/llm-agent-weekly-2026-w51/" data-page-title="LLM &amp; AI Weekly 2026-W51: Execution Evidence, Cooperation and Cache Costs" aria-pressed="false">
+              <span aria-hidden="true" data-favorite-icon>♡</span>
+              <span data-favorite-label>Save article</span>
+              <span class="action-count" data-page-favorites>0</span>
+            </button>
+          
+          <button class="console-button console-button-primary" type="button" data-support-open>
+            <span aria-hidden="true">$</span> Support the blog
+          </button>
+          <a class="console-link" href="/blog/favorites/">View favorites →</a>
+        </div>
+        <p class="telemetry-note" data-engagement-status role="status">
+          Starting an anonymous visitor session…
+        </p>
+      </div>
+    </section>
+
+    <dialog class="support-dialog" data-support-dialog aria-labelledby="support-title">
+      <div class="support-dialog-inner">
+        <form method="dialog">
+          <button class="dialog-close" value="close" aria-label="Close">×</button>
+        </form>
+        <p class="eyebrow"><span>$</span> ./support.sh</p>
+        <h2 id="support-title">Support this engineering log<span>.</span></h2>
+        <p>If an article saved you time, these are a few ways to support the next one.</p>
+
+        
+          <div class="support-pending">
+            <span>STATUS: PENDING_CONFIG</span>
+            <p>A payment destination has not been configured, so no unverified payment link is shown.</p>
+          </div>
+        
+
+        <div class="support-secondary">
+          <a href="https://github.com/jccipher/blog" target="_blank" rel="noopener noreferrer">☆ Star the repository</a>
+          <a href="mailto:chenjianbangjob@126.com?subject=Support%20for%20your%20blog">@ Contact the author</a>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div>
+          <div class="footer-command"><span>$</span> echo "thanks for reading"</div>
+          <p>Keep building. Stay curious.</p>
+        </div>
+        <div class="footer-meta">
+          <span>© <span data-current-year>2026</span> James Chen</span>
+          <span class="status"><i aria-hidden="true"></i> SYSTEM ONLINE</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/blog/assets/js/main.js" defer></script>
+    <script src="/blog/assets/js/engagement.js" defer></script>
+    
+  </body>
+</html>
